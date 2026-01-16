@@ -44,7 +44,7 @@ export type JobApplicationWithJob = {
 // Data fetching helper function
 // ----------------------------------------
 export async function fetchApplications(
-  jobSeekerId?: string
+  jobSeekerId?: string,
 ): Promise<FetchApplicationsResponse> {
   console.log("🔵 DB HIT: fetching applications");
 
@@ -59,7 +59,7 @@ export async function fetchApplications(
   try {
     const applications = await prisma.jobApplication.findMany({
       where: { userId: jobSeekerId },
-      orderBy: { createdAt: "desc" },
+      orderBy: { createdAt: "asc" },
       include: {
         job: {
           include: {
