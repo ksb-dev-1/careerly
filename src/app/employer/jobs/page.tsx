@@ -4,7 +4,7 @@
 import { Suspense } from "react";
 import { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { cacheTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 // auth
 import { auth } from "@/auth";
@@ -52,6 +52,7 @@ async function PostedJobListContent({
   employerId: string;
 }) {
   "use cache";
+  cacheLife("max");
   cacheTag(`posted-jobs-${employerId}`);
 
   const response = await fetchPostedJobs(employerId, page);

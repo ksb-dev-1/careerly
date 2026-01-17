@@ -1,7 +1,7 @@
 // ----------------------------------------
 // Imports
 // ----------------------------------------
-import { cacheTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 // lib
 import { prisma } from "@/lib/prisma";
@@ -51,9 +51,10 @@ export type FetchJobseekerProfileDetailsResponse =
 // Data fetching function
 // ----------------------------------------
 export async function fetchJobSeekerProfileDetails(
-  jobSeekerId?: string
+  jobSeekerId?: string,
 ): Promise<FetchJobseekerProfileDetailsResponse> {
   "use cache";
+  cacheLife("max");
   cacheTag(`job-seeker-profile-${jobSeekerId}`);
   console.log("🔵 DB HIT: fetching jobseeker details");
 

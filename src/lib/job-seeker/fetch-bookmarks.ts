@@ -41,7 +41,7 @@ export type BookmarkWithJob = {
 // Data fetching helper function
 // ----------------------------------------
 export async function fetchBookmarks(
-  jobSeekerId?: string
+  jobSeekerId?: string,
 ): Promise<FetchBookmarksResponse> {
   console.log("🔵 DB HIT: fetching bookmarks");
 

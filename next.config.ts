@@ -4,13 +4,13 @@ const nextConfig: NextConfig = {
   /* config options here */
   reactCompiler: true,
   cacheComponents: true,
-  cacheLife: {
-    infinite: {
-      stale: Infinity,
-      revalidate: Infinity,
-      expire: Infinity,
-    },
-  },
+  // cacheLife: {
+  //   infinite: {
+  //     stale: Infinity,
+  //     revalidate: Infinity,
+  //     expire: Infinity,
+  //   },
+  // },
   images: {
     remotePatterns: [
       {
@@ -24,12 +24,6 @@ const nextConfig: NextConfig = {
       },
     ],
   },
-  // experimental: {
-  //   globalNotFound: true,
-  //   serverActions: {
-  //     bodySizeLimit: "5mb",
-  //   },
-  // },
 };
 
 export default nextConfig;

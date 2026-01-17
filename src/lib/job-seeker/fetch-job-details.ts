@@ -1,7 +1,7 @@
 // ----------------------------------------
 // Imports
 // ----------------------------------------
-import { cacheTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 // auth
 import { auth } from "@/auth";
@@ -83,9 +83,10 @@ export type FetchJobResponse = FetchJobDetailsSuccess | FetchJobDetailsError;
 // 1. PUBLIC Job Details (No Auth Required)
 // ----------------------------------------
 export async function fetchPublicJobDetails(
-  jobId: string
+  jobId: string,
 ): Promise<FetchPublicJobDetailsResponse> {
   "use cache";
+  cacheLife("max");
   cacheTag(`job-details-${jobId}`);
   console.log(`🔵 DB HIT: fetching PUBLIC job details - ${jobId}`);
 
@@ -133,13 +134,14 @@ export async function fetchPublicJobDetails(
 export async function fetchJobDetailsWithUserSpecificData(
   jobSeekerId?: string,
   jobId?: string,
-  role?: UserRole
+  role?: UserRole,
 ): Promise<FetchJobDetailsWithUserSpecificDataResponse> {
   "use cache";
+  cacheLife("max");
   cacheTag(`job-details-${jobSeekerId}`);
   cacheTag(`job-details-${jobId}-${jobSeekerId}`);
   console.log(
-    `🔵 DB HIT: fetching job details with user specific data - ${jobId}`
+    `🔵 DB HIT: fetching job details with user specific data - ${jobId}`,
   );
 
   if (role !== UserRole.JOB_SEEKER) {
@@ -218,7 +220,7 @@ export async function fetchJobDetailsWithUserSpecificData(
 // 3. Merged Job Details with User Data
 // ----------------------------------------
 export async function fetchJobDetails(
-  jobId: string
+  jobId: string,
 ): Promise<FetchJobResponse> {
   const session = await auth();
   const jobSeekerId = session?.user.id;

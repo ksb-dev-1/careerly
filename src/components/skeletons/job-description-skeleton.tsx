@@ -38,6 +38,14 @@ export default function JobDescriptionSkeleton() {
           <Skeleton className="h-5 mt-2 w-[40%]" />
           <Skeleton className="h-5 mt-2 w-[30%]" />
         </div>
+
+        <div className="mt-10">
+          <Skeleton className="h-6 w-24 mb-4">Heading</Skeleton>
+          <Skeleton className="h-5 mt-2 w-[40%]" />
+          <Skeleton className="h-5 mt-2 w-[65%]" />
+          <Skeleton className="h-5 mt-2 w-[80%]" />
+          <Skeleton className="h-5 mt-2 w-[35%]" />
+        </div>
       </CardContent>
     </Card>
   );

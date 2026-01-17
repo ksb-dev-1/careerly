@@ -3,7 +3,7 @@
 // ----------------------------------------
 import { Suspense } from "react";
 import { Metadata } from "next";
-import { cacheTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 import { redirect } from "next/navigation";
 
 // auth
@@ -39,6 +39,7 @@ export const metadata: Metadata = {
 // ----------------------------------------
 async function BookmarksContent({ jobSeekerId }: { jobSeekerId: string }) {
   "use cache";
+  cacheLife("max");
   cacheTag(`bookmarks-${jobSeekerId}`);
 
   const response = await fetchBookmarks(jobSeekerId);

@@ -1,7 +1,7 @@
 // ----------------------------------------
 // Imports
 // ----------------------------------------
-import { cacheTag } from "next/cache";
+import { cacheLife, cacheTag } from "next/cache";
 
 // auth
 import { auth } from "@/auth";
@@ -99,9 +99,10 @@ export type FetchJobsWithUserSpecificDataResponse =
 // Fetch Public Jobs
 // ----------------------------------------
 export async function fetchPublicJobs(
-  filters: Filter
+  filters: Filter,
 ): Promise<FetchPublicJobsResponse> {
   "use cache";
+  cacheLife("max");
   cacheTag("jobs-public");
   console.log("🔵 DB HIT: fetching PUBLIC jobs");
 
@@ -112,15 +113,15 @@ export async function fetchPublicJobs(
   const search = filters.search;
 
   const jobTypes = (filters.jobType ?? []).filter((t): t is JobType =>
-    Object.values(JobType).includes(t as JobType)
+    Object.values(JobType).includes(t as JobType),
   );
 
   const jobModes = (filters.jobMode ?? []).filter((m): m is JobMode =>
-    Object.values(JobMode).includes(m as JobMode)
+    Object.values(JobMode).includes(m as JobMode),
   );
 
   const locations = (filters.location ?? []).filter(
-    (l): l is string => typeof l === "string" && l.length > 0
+    (l): l is string => typeof l === "string" && l.length > 0,
   );
 
   const conditions: Prisma.JobWhereInput[] = [];
@@ -207,9 +208,10 @@ export async function fetchPublicJobs(
 export async function fetchUserSpecificJobData(
   jobSeekerId: string,
   jobIds: string[],
-  role?: UserRole
+  role?: UserRole,
 ): Promise<FetchUserSpecificJobDataResponse> {
   "use cache";
+  cacheLife("max");
   cacheTag(`jobs-${jobSeekerId}`);
   console.log("🔵 DB HIT: fetching jobs with user specific data");
 
@@ -280,7 +282,7 @@ export async function fetchUserSpecificJobData(
 // Merged Public Jobs with User specific data
 // ----------------------------------------
 export async function fetchJobs(
-  filters: Filter
+  filters: Filter,
 ): Promise<FetchJobsWithUserSpecificDataResponse> {
   const session = await auth();
   const jobSeekerId = session?.user.id;
@@ -304,7 +306,7 @@ export async function fetchJobs(
       const userDataResponse = await fetchUserSpecificJobData(
         jobSeekerId,
         jobIds,
-        role
+        role,
       );
 
       if (userDataResponse.success) {
